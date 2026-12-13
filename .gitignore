@@ -1,0 +1,14 @@
+# голос: готовые mp3 собираются заново сами
+cache/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# старые версии страницы
+**/site/index.*.html
+# ключи и секреты никогда не коммитим
+*.key
+.fish_api_key
+.env
+# macOS
+.DS_Store
