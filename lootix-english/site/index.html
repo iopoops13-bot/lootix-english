@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lootix English</title>
+<link rel="icon" type="image/svg+xml" href="/mascot/english-icon.svg">
+<meta name="description" content="Lootix English — голосовой тренер английского: 100 уроков, проверка произношения.">
+<style>
+:root{
+  --bg:#fbfbfd; --white:#fff; --side:rgba(245,245,247,.86); --ink:#1d1d1f; --ink-2:#424245; --ink-3:#86868b;
+  --sep:#e5e5ea; --sep-2:#d2d2d7; --blue:#0071e3; --fill:#f5f5f7; --green:#30a46c; --red:#e5352b;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.06);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.05), 0 20px 50px rgba(0,0,0,.1);
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif;
+  /* фон Печеньки: зелёный, бирюзовый и синий, мягко размытые */
+  --cookie:radial-gradient(60% 90% at 12% 0%, rgba(255,255,255,.28), rgba(255,255,255,0) 70%),
+           linear-gradient(120deg,#3ccf7c 0%,#2bbfae 22%,#27c3c0 38%,#20a8d0 58%,#1a7fe8 78%,#0b5fd6 100%);
+  --r:18px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden;letter-spacing:-.01em}
+button{font-family:inherit;letter-spacing:inherit;cursor:pointer}
+.app{position:relative;z-index:1;height:100%}
+
+/* кнопки в цветах Печеньки */
+.cookie{position:relative;overflow:hidden;border:0;color:#fff;background:var(--cookie);box-shadow:0 8px 20px rgba(26,127,232,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  text-shadow:0 1px 2px rgba(0,40,110,.25);transition:transform .15s, box-shadow .2s, filter .2s}
+.cookie:hover{filter:saturate(1.1) brightness(1.04);box-shadow:0 10px 26px rgba(26,127,232,.36), inset 0 1px 0 rgba(255,255,255,.35)}
+.cookie:active{transform:scale(.98)}
+
+/* боковая панель — как в Lootix Mini */
+.side{background:var(--side);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-right:1px solid var(--sep);display:flex;flex-direction:column;padding:16px 12px;min-height:0}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;font-weight:700;font-size:17px}
+.brand .logo{width:30px;height:30px}
+.beta{font:600 10px var(--font);color:var(--ink-3);background:var(--white);border:1px solid var(--sep);border-radius:99px;padding:2px 7px;margin-left:auto;letter-spacing:.04em}
+.close-side{display:none;place-items:center;width:30px;height:30px;margin-left:6px;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:var(--ink-2);font-size:13px}
+.go-side{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:600}
+.go-side svg{width:14px;height:14px}
+.side-h{font:600 11px var(--font);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;padding:20px 10px 8px}
+.stats{display:flex;flex-direction:column;gap:2px}
+.stat{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+.sbar{margin:6px 10px 0;height:6px;border-radius:99px;background:rgba(0,0,0,.06);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:99px;background:var(--cookie)}
+.side-sp{flex:1}
+.side-foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--sep);padding:12px 6px 0;font-size:12px;color:var(--ink-3)}
+.gear{width:34px;height:34px;border-radius:10px;border:0;background:none;color:var(--ink-2);display:grid;place-items:center;margin-left:auto}
+.gear:hover{background:rgba(0,0,0,.05)}
+.gear svg{width:19px;height:19px}
+
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 18px;min-height:56px;border-bottom:1px solid var(--sep);
+  background:rgba(251,251,253,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);position:relative;z-index:2}
+.menu{display:none;background:none;border:0;color:var(--ink);padding:6px;border-radius:8px}
+.title{font-weight:600;font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.tb-sp{width:34px;flex:none}
+.x{width:30px;height:30px;border-radius:50%;border:0;background:var(--fill);color:var(--ink-2);font-size:14px;flex:none}
+.scroll{flex:1;overflow-y:auto;min-height:0}
+
+/* маскот */
+.mascot{overflow:visible}
+.mascot .eyes{transform-box:fill-box;transform-origin:50% 50%}
+.mascot .eye{transform-box:fill-box;transform-origin:50% 50%;transition:transform .13s ease-out}
+.mascot.blink .eye{transform:scaleY(.1);transition:transform .06s ease-in}
+.logo{display:block;filter:drop-shadow(0 2px 4px rgba(10,132,255,.25))}
+
+/* главная */
+.home{max-width:720px;margin:0 auto;padding:9vh 22px 48px;text-align:center}
+.home .hero{width:clamp(96px,14vw,116px);height:clamp(96px,14vw,116px);margin:0 auto 26px;filter:drop-shadow(0 12px 20px rgba(10,132,255,.26))}
+.home h1{font-size:clamp(34px,5.4vw,54px);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:0 0 14px}
+.home h1 em{font-style:normal;background:linear-gradient(90deg,#30a46c,#0a84ff 60%,#5e5ce6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home > p{color:var(--ink-3);margin:0 auto 32px;font-size:18px;line-height:1.45;max-width:560px}
+.card{background:var(--white);border:1px solid var(--sep);border-radius:22px;box-shadow:var(--shadow);padding:24px;text-align:left}
+.card .meta{display:flex;justify-content:space-between;gap:12px;color:var(--ink-3);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.card h2{font-size:28px;letter-spacing:-.025em;margin:10px 0 6px}
+.card .lvl{color:var(--ink-2);font-size:15px}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px}
+.words span{font-size:13px;color:var(--ink-2);background:var(--fill);border-radius:99px;padding:6px 11px}
+.primary{width:100%;margin-top:22px;border-radius:14px;font-size:17px;font-weight:600;padding:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.primary svg{width:18px;height:18px}
+.note{margin-top:14px;color:var(--ink-3);font-size:12.5px;line-height:1.45}
+.warn{background:#fff7e6;border:1px solid #f3d9a4;color:#7a5200;border-radius:14px;padding:12px 14px;font-size:14px;margin:0 auto 18px;max-width:560px}
+
+/* урок (временный простой вид, пока не выбран новый дизайн) */
+.lessonv{position:relative;min-height:100%;overflow:hidden;padding:30px 22px 220px;display:flex;justify-content:center}
+/* «Слово на фоне»: текущее слово огромными бледными буквами на весь экран */
+.bgword{position:absolute;inset:-2% -3% 0;font:800 clamp(120px,19vw,250px)/.84 var(--font);letter-spacing:-.075em;color:#eceef2;
+  overflow:hidden;pointer-events:none;user-select:none;white-space:normal;word-break:break-word;transition:opacity .35s}
+.bgword.fade{opacity:0}
+.stage{position:relative;z-index:1;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.ring .big{width:124px;height:124px;transition:transform .25s;filter:drop-shadow(0 14px 22px rgba(10,132,255,.3))}
+.ring .big.jump{animation:jump .7s cubic-bezier(.3,1.6,.5,1)}
+.ring .big.sad{transform:rotate(-7deg) translateY(4px)}
+@keyframes jump{0%{transform:none}25%{transform:translateY(4px) scale(1.06,.92)}55%{transform:translateY(-22px) scale(.96,1.05)}80%{transform:scale(1.03,.97)}100%{transform:none}}
+.ring{position:relative;display:grid;place-items:center}
+.ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.22),transparent 65%);opacity:0;transition:opacity .3s;z-index:-1}
+.ring.listen::before{opacity:1;animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12)}}
+.say{font-size:15px;line-height:1.45;color:var(--ink-2);text-align:center;max-width:460px;min-height:22px;margin-top:-6px}
+.board{position:relative;width:100%;background:var(--white);border-radius:28px;box-shadow:0 14px 40px rgba(0,0,0,.09);padding:24px 30px 24px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:10px}
+.board::after{content:"";position:absolute;left:50%;bottom:-11px;width:24px;height:24px;background:var(--white);transform:translateX(-50%) rotate(45deg);border-radius:5px;box-shadow:6px 6px 12px rgba(0,0,0,.04)}
+.board .tag{align-self:flex-start;font:600 11px var(--font);color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.board .prog{position:absolute;top:24px;right:30px;font:600 11px var(--font);color:var(--ink-3);letter-spacing:.06em}
+.board .en{font:800 clamp(40px,6vw,64px)/1.02 var(--font);letter-spacing:-.04em;color:var(--ink);word-break:break-word}
+.board .en.long{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.025em}
+.board .en.chalk{animation:rise .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.board .ipa{font:500 19px var(--font);color:var(--ink-3);margin-top:10px}
+.board .line{width:48px;height:4px;border-radius:2px;background:var(--cookie);margin:18px auto 14px}
+.board .ru{font:500 24px/1.3 var(--font);color:var(--ink-2)}
+.board .q{font:800 clamp(26px,3.8vw,36px)/1.15 var(--font);letter-spacing:-.035em}
+.board .heard{margin-top:16px;font:500 15px var(--font);color:var(--ink-3);min-height:20px}
+.board .heard b{color:var(--ink)}
+.board .tipb{margin-top:12px;max-width:520px;font:500 15.5px/1.45 var(--font);color:#b25e00;background:#fff7e6;border-radius:12px;padding:10px 14px}
+.board .mark{margin-top:10px;font:600 13px var(--font);letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:99px}
+.board .mark.ok{color:var(--green);background:#e9f7ef} .board .mark.no{color:var(--red);background:#fdecea}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:620px;margin-top:22px}
+.choices button{position:relative;background:var(--white);border:1px solid var(--sep);border-radius:16px;color:var(--ink);padding:18px 10px 16px;font:500 17px/1.3 var(--font);box-shadow:var(--shadow)}
+.choices button small{position:absolute;top:7px;left:10px;font:600 11px var(--font);color:var(--ink-3)}
+.choices button.ok{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+.choices button.no{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset;color:var(--red)}
+
+.dock{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:10px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 72%,rgba(251,251,253,0))}
+.dock-in{max-width:620px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+.status{font-size:16px;font-weight:600;min-height:22px;text-align:center;max-width:560px;line-height:1.35}
+.live{color:var(--ink-3);font-size:15px;min-height:20px;text-align:center}
+.btns{display:flex;align-items:flex-start;gap:22px}
+.lbl{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ink-3)}
+.cbtn{width:50px;height:50px;border-radius:50%;border:1px solid var(--sep);background:var(--white);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink-2)}
+.cbtn svg{width:20px;height:20px}
+.mic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center}
+.mic svg{width:28px;height:28px;position:relative;z-index:1}
+.mic.on{box-shadow:0 0 0 6px rgba(26,127,232,.18), 0 10px 26px rgba(26,127,232,.4)}
+.final .score{font:700 64px/1 var(--font);letter-spacing:-.04em;margin:6px 0 4px}
+.final .acts{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.final .acts button{border-radius:12px;padding:12px 18px;font:600 15px var(--font)}
+.final .acts .s{border:1px solid var(--sep);background:var(--white);color:var(--ink)}
+
+/* настройки — как в Lootix Mini */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:30;display:grid;place-items:center;padding:16px;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.sheet{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--white);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 6px}
+.sheet-h h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.group{margin:12px 16px;background:var(--fill);border-radius:14px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;font-size:15px}
+.set + .set{border-top:1px solid var(--sep)}
+.set small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.seg{display:flex;background:#e8e8ed;border-radius:9px;padding:2px;flex:none}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tog{position:relative;width:51px;height:31px;flex:none}
+.tog input{opacity:0;width:0;height:0}
+.tog i{position:absolute;inset:0;background:#e5e5ea;border-radius:99px;transition:background .2s;cursor:pointer}
+.tog i::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;background:#fff;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.tog input:checked + i{background:#34c759}
+.tog input:checked + i::after{transform:translateX(20px)}
+.danger{color:var(--red);background:none;border:0;font-size:15px;padding:0}
+.sheet-f{padding:6px 20px 18px;font-size:12px;color:var(--ink-3);text-align:center}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:286px;z-index:20;transform:translateX(-100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);background:rgba(245,245,247,.97)}
+  .side.open{transform:none;box-shadow:var(--shadow-lg)}
+  .menu{display:block}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:19;animation:fade .2s ease}
+  .close-side{display:grid}
+  .lessonv{padding:16px 14px 210px}
+  .bgword{font-size:118px}
+  .board{padding:22px 18px 20px;border-radius:24px}
+  .board .prog{right:18px;top:22px}
+  .ring .big{width:92px;height:92px}
+  .choices{grid-template-columns:1fr;gap:8px}
+  .card{padding:20px}
+  .seg button{padding:6px 9px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 5 + 6 + 7: один экран, плитки дашборда, матовое стекло ===== */
+/* пятна цветов Печеньки — мягкими градиентами фона (размытые элементы ломали отрисовку маскота) */
+body{background:
+  radial-gradient(42vw 42vw at 4% 0%, rgba(60,207,124,.42), rgba(60,207,124,0) 70%),
+  radial-gradient(34vw 34vw at 100% 22%, rgba(39,195,192,.38), rgba(39,195,192,0) 70%),
+  radial-gradient(48vw 48vw at 55% 112%, rgba(26,127,232,.30), rgba(26,127,232,0) 70%),
+  radial-gradient(26vw 26vw at 12% 88%, rgba(32,168,208,.25), rgba(32,168,208,0) 70%), #eef3f8;background-attachment:fixed}
+.blobs{display:none}
+.glass{background:rgba(255,255,255,.58)!important;border:1px solid rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 10px 30px rgba(20,60,120,.08)!important}
+.glass-b{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.topbar{background:rgba(255,255,255,.35)!important;border-bottom:1px solid rgba(255,255,255,.6)!important;gap:12px}
+.topbar .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;padding:0;flex:none}
+.topbar .title{text-align:center;color:var(--ink-2)}
+.pill{font-size:13px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.ibtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);font-size:14px;flex:none}
+.ibtn svg{width:18px;height:18px}
+.home{padding-top:6vh}
+.home .hero{width:clamp(104px,15vw,128px);height:clamp(104px,15vw,128px)}
+.card{border-radius:24px}
+.progline{height:6px;border-radius:99px;background:rgba(0,0,0,.07);overflow:hidden;margin-top:18px}
+.progline i{display:block;height:100%;border-radius:99px;background:var(--cookie)}
+.progl{display:flex;justify-content:space-between;color:var(--ink-3);font-size:12.5px;margin-top:7px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;text-align:left}
+.tile{border-radius:20px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.tile b{font-size:26px;letter-spacing:-.035em;line-height:1}
+.tile span{color:var(--ink-3);font-size:13px;line-height:1.3}
+.tile .rg{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%}
+.tile .rg::after{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(255,255,255,.9)}
+.tile .wk{display:flex;gap:4px;margin-top:8px}.tile .wk s{width:10px;height:10px;border-radius:3px;background:rgba(0,0,0,.08)}.tile .wk s.on{background:var(--cookie)}
+.lessonv .bgword{color:rgba(255,255,255,.55)}
+.board{background:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.board::after{background:rgba(255,255,255,.62)!important}
+.dock{background:linear-gradient(to top,rgba(238,243,248,.9) 60%,rgba(238,243,248,0))!important}
+.cbtn{background:rgba(255,255,255,.6)!important;border-color:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.choices button{background:rgba(255,255,255,.7)}
+@media (max-width:820px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .topbar .bt{display:none}
+  .topbar .title{font-size:14px}
+}
+
+/* главная — как вариант 6: по центру Печенька, подпись, большая кнопка, тонкий прогресс; счётчики мелко внизу */
+.home.one{max-width:none;min-height:calc(100vh - 57px);min-height:calc(100dvh - 57px);display:flex;flex-direction:column;align-items:center;padding:24px 20px 18px;text-align:center}
+.home.one .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:360px;gap:14px}
+.home.one .hero{width:clamp(120px,18vw,156px);height:clamp(120px,18vw,156px);margin:0 0 6px}
+.home.one .cap{font-size:12px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.home.one .primary{margin-top:4px;padding:17px;font-size:17px;border-radius:16px}
+.home.one .pb{width:100%;height:4px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
+.home.one .pb i{display:block;height:100%;border-radius:99px;background:var(--cookie)}
+.home.one .foot{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:24px}
+.mini{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12px;color:var(--ink-3)}
+.mini span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mini span + span::before{content:"";width:3px;height:3px;border-radius:50%;background:#c7c7cc;margin-right:10px}
+.mini .rg{position:relative;width:12px;height:12px;border-radius:50%}
+.mini .rg::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#f3f5f8}
+.home.one .note{margin:0;font-size:11px;color:#a1a1a6}
+
+/* компьютер: всё крупнее, чтобы экран не казался пустым */
+@media (min-width:821px){
+  .home.one .center{max-width:460px;gap:18px}
+  .home.one .hero{width:clamp(180px,17vw,230px);height:clamp(180px,17vw,230px);margin-bottom:10px}
+  .home.one .cap{font-size:14px;letter-spacing:.1em}
+  .home.one .primary{padding:21px;font-size:19px;border-radius:18px}
+  .home.one .primary svg{width:20px;height:20px}
+  .home.one .pb{height:6px}
+  .mini{font-size:13px;gap:6px 20px}
+  .mini .rg{width:14px;height:14px}
+}
+
+/* баг: экран урока не тянулся на всю высоту — кнопки висели посередине, снизу пусто */
+.main{height:100%}
+.lessonv{min-height:calc(100vh - 57px);min-height:calc(100dvh - 57px);align-items:center;padding-bottom:190px}
+.lessonv .bgword{bottom:0}
+@media (min-width:821px){ .lessonv .stage{max-width:720px} .ring .big{width:150px;height:150px} }
+
+.home.one{position:relative;overflow:hidden}
+.home.one > *:not(.homebg){position:relative;z-index:1}
+.homebg{position:absolute;inset:-1% -2% 0;z-index:0;color:rgba(255,255,255,.6);font-size:clamp(84px,11vw,150px);line-height:.88;transition:opacity .4s}
+@media (max-width:820px){ .homebg{font-size:72px} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="kv-c"><path id="cookiePath" d="M117.0 60.0L116.9 61.0L116.7 62.0L116.3 63.0L115.8 63.9L115.2 64.8L114.5 65.7L113.6 66.6L112.8 67.4L111.9 68.2L110.9 69.0L110.0 69.7L109.2 70.4L108.3 71.2L107.6 71.9L106.9 72.6L106.4 73.3L106.0 74.1L105.7 74.8L105.4 75.6L105.4 76.5L105.4 77.4L105.5 78.4L105.7 79.4L105.9 80.4L106.2 81.5L106.5 82.7L106.8 83.8L107.0 85.0L107.3 86.2L107.4 87.4L107.5 88.5L107.4 89.6L107.3 90.7L107.0 91.7L106.6 92.7L106.1 93.5L105.5 94.3L104.7 94.9L103.8 95.5L102.9 96.0L101.8 96.3L100.7 96.6L99.5 96.9L98.3 97.0L97.1 97.1L95.9 97.2L94.8 97.3L93.6 97.3L92.5 97.4L91.5 97.6L90.6 97.8L89.7 98.0L88.9 98.4L88.2 98.8L87.6 99.4L87.0 100.0L86.5 100.8L86.0 101.6L85.5 102.5L85.1 103.5L84.7 104.6L84.3 105.7L83.8 106.8L83.4 107.9L82.8 109.0L82.3 110.0L81.6 111.0L81.0 111.9L80.2 112.7L79.4 113.3L78.5 113.8L77.6 114.2L76.6 114.4L75.6 114.5L74.6 114.5L73.5 114.3L72.5 114.0L71.4 113.6L70.3 113.0L69.3 112.5L68.2 111.9L67.2 111.2L66.2 110.6L65.3 110.0L64.3 109.4L63.4 108.9L62.5 108.5L61.7 108.2L60.8 108.1L60.0 108.0L59.2 108.1L58.3 108.2L57.5 108.5L56.6 108.9L55.7 109.4L54.7 110.0L53.8 110.6L52.8 111.2L51.8 111.9L50.7 112.5L49.7 113.0L48.6 113.6L47.5 114.0L46.5 114.3L45.4 114.5L44.4 114.5L43.4 114.4L42.4 114.2L41.5 113.8L40.6 113.3L39.8 112.7L39.0 111.9L38.4 111.0L37.7 110.0L37.2 109.0L36.6 107.9L36.2 106.8L35.7 105.7L35.3 104.6L34.9 103.5L34.5 102.5L34.0 101.6L33.5 100.8L33.0 100.0L32.4 99.4L31.8 98.8L31.1 98.4L30.3 98.0L29.4 97.8L28.5 97.6L27.5 97.4L26.4 97.3L25.2 97.3L24.1 97.2L22.9 97.1L21.7 97.0L20.5 96.9L19.3 96.6L18.2 96.3L17.1 96.0L16.2 95.5L15.3 94.9L14.5 94.3L13.9 93.5L13.4 92.7L13.0 91.7L12.7 90.7L12.6 89.6L12.5 88.5L12.6 87.4L12.7 86.2L13.0 85.0L13.2 83.8L13.5 82.7L13.8 81.5L14.1 80.4L14.3 79.4L14.5 78.4L14.6 77.4L14.6 76.5L14.6 75.6L14.3 74.8L14.0 74.1L13.6 73.3L13.1 72.6L12.4 71.9L11.7 71.2L10.8 70.4L10.0 69.7L9.1 69.0L8.1 68.2L7.2 67.4L6.4 66.6L5.5 65.7L4.8 64.8L4.2 63.9L3.7 63.0L3.3 62.0L3.1 61.0L3.0 60.0L3.1 59.0L3.3 58.0L3.7 57.0L4.2 56.1L4.8 55.2L5.5 54.3L6.4 53.4L7.2 52.6L8.1 51.8L9.1 51.0L10.0 50.3L10.8 49.6L11.7 48.8L12.4 48.1L13.1 47.4L13.6 46.7L14.0 45.9L14.3 45.2L14.6 44.4L14.6 43.5L14.6 42.6L14.5 41.6L14.3 40.6L14.1 39.6L13.8 38.5L13.5 37.3L13.2 36.2L13.0 35.0L12.7 33.8L12.6 32.6L12.5 31.5L12.6 30.4L12.7 29.3L13.0 28.3L13.4 27.3L13.9 26.5L14.5 25.7L15.3 25.1L16.2 24.5L17.1 24.0L18.2 23.7L19.3 23.4L20.5 23.1L21.7 23.0L22.9 22.9L24.1 22.8L25.2 22.7L26.4 22.7L27.5 22.6L28.5 22.4L29.4 22.2L30.3 22.0L31.1 21.6L31.8 21.2L32.4 20.6L33.0 20.0L33.5 19.2L34.0 18.4L34.5 17.5L34.9 16.5L35.3 15.4L35.7 14.3L36.2 13.2L36.6 12.1L37.2 11.0L37.7 10.0L38.4 9.0L39.0 8.1L39.8 7.3L40.6 6.7L41.5 6.2L42.4 5.8L43.4 5.6L44.4 5.5L45.4 5.5L46.5 5.7L47.5 6.0L48.6 6.4L49.7 7.0L50.7 7.5L51.8 8.1L52.8 8.8L53.8 9.4L54.7 10.0L55.7 10.6L56.6 11.1L57.5 11.5L58.3 11.8L59.2 11.9L60.0 12.0L60.8 11.9L61.7 11.8L62.5 11.5L63.4 11.1L64.3 10.6L65.3 10.0L66.2 9.4L67.2 8.8L68.2 8.1L69.3 7.5L70.3 7.0L71.4 6.4L72.5 6.0L73.5 5.7L74.6 5.5L75.6 5.5L76.6 5.6L77.6 5.8L78.5 6.2L79.4 6.7L80.2 7.3L81.0 8.1L81.6 9.0L82.3 10.0L82.8 11.0L83.4 12.1L83.8 13.2L84.3 14.3L84.7 15.4L85.1 16.5L85.5 17.5L86.0 18.4L86.5 19.2L87.0 20.0L87.6 20.6L88.2 21.2L88.9 21.6L89.7 22.0L90.6 22.2L91.5 22.4L92.5 22.6L93.6 22.7L94.8 22.7L95.9 22.8L97.1 22.9L98.3 23.0L99.5 23.1L100.7 23.4L101.8 23.7L102.9 24.0L103.8 24.5L104.7 25.1L105.5 25.7L106.1 26.5L106.6 27.3L107.0 28.3L107.3 29.3L107.4 30.4L107.5 31.5L107.4 32.6L107.3 33.8L107.0 35.0L106.8 36.2L106.5 37.3L106.2 38.5L105.9 39.6L105.7 40.6L105.5 41.6L105.4 42.6L105.4 43.5L105.4 44.4L105.7 45.2L106.0 45.9L106.4 46.7L106.9 47.4L107.6 48.1L108.3 48.8L109.2 49.6L110.0 50.3L110.9 51.0L111.9 51.8L112.8 52.6L113.6 53.4L114.5 54.3L115.2 55.2L115.8 56.1L116.3 57.0L116.7 58.0L116.9 59.0Z"/></clipPath>
+  <filter id="kv-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="kv-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <linearGradient id="gl-tint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/> <stop offset=".55" stop-color="#dff1ff" stop-opacity=".12"/><stop offset="1" stop-color="#9fd3ff" stop-opacity=".22"/></linearGradient> <linearGradient id="gl-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f36"/><stop offset="1" stop-color="#0d0f13"/></linearGradient> <clipPath id="gl-cl"><path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z"/></clipPath><clipPath id="gl-cr"><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z"/></clipPath>
+  <filter id="kv-softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs></svg>
+<div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<div class="app">
+  <main class="main">
+    <div class="topbar">
+      <div class="brand"><span id="brandM"></span><span class="bt">Lootix English</span></div>
+      <div class="title" id="title"></div>
+      <div class="pill" id="lvlPill"></div>
+      <button class="gear" id="gear" type="button" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+      <button class="ibtn glass-b" id="exitBtn" type="button" aria-label="Выйти из урока" hidden>✕</button>
+    </div>
+    <div class="scroll" id="scroll">
+      <section class="home one" id="home">
+        <div class="bgword homebg" id="homeBg" aria-hidden="true"></div>
+        <div class="warn" id="noSpeech" hidden>Этот браузер не распознаёт речь. Откройте сайт в Chrome или Safari.</div>
+        <div class="center">
+          <div class="hero" id="heroM"></div>
+          <div class="cap" id="capL"></div>
+          <button class="primary cookie" type="button" id="goBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Продолжить урок</span></button>
+          <div class="pb" title="Прогресс курса"><i id="pbI"></i></div>
+        </div>
+        <div class="foot">
+          <div class="mini" id="tiles"></div>
+          <div class="note">Речь распознаёт браузер: Chrome отправляет звук в Google, Safari — в Apple.</div>
+        </div>
+      </section>
+      <section class="lessonv" id="lessonV" hidden>
+        <div class="bgword" id="bgWord" aria-hidden="true"></div>
+        <div class="stage">
+          <div class="board" id="board" aria-live="polite"></div>
+          <div class="ring" id="ring"><span id="coachM"></span></div>
+          <div class="say" id="sayBox"></div>
+        </div>
+      </section>
+    </div>
+    <div class="dock" id="dock" hidden>
+      <div class="dock-in">
+        <div class="status" id="status"></div>
+        <div class="live" id="live"></div>
+        <div class="btns">
+          <div class="lbl"><button class="cbtn" id="replayBtn" type="button" aria-label="Послушать ещё раз">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>Ещё раз</div>
+          <div class="lbl"><button class="mic cookie" id="micBtn" type="button" aria-label="Говорить">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>Говорить</div>
+          <div class="lbl"><button class="cbtn" id="skipBtn" type="button" aria-label="Дальше">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l8 7-8 7V5zM15 5v14"/></svg></button>Дальше</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="settings" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="sheet-h"><h2 id="setTitle">Настройки</h2><button class="x" id="setX" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="group">
+      <div class="set"><div>Уровень<small id="lvlHint"></small></div>
+        <div class="seg" id="segLvl"><button type="button" data-v="A1">A1</button><button type="button" data-v="A2">A2</button><button type="button" data-v="B1">B1</button></div></div>
+    </div>
+    <div class="group">
+      <div class="set"><div>Произношение<small>Голос, которым звучат слова</small></div>
+        <div class="seg" id="segAcc"><button type="button" data-v="gb">Брит.</button><button type="button" data-v="us">Амер.</button></div></div>
+      <div class="set"><div>Строгость произношения<small>Насколько чётко нужно сказать, чтобы засчиталось</small></div>
+        <div class="seg" id="segStrict"><button type="button" data-v="soft">Мягко</button><button type="button" data-v="normal">Обычно</button><button type="button" data-v="strict">Строго</button></div></div>
+      <div class="set"><div>Скорость речи</div>
+        <div class="seg" id="segSpd"><button type="button" data-v="1">Обычная</button><button type="button" data-v="0">Медленнее</button></div></div>
+      <div class="set"><div>Показывать транскрипцию<small>Например, [həˈləʊ] под словом</small></div>
+        <label class="tog"><input type="checkbox" id="ipaOn"><i></i></label></div>
+      <div class="set"><div>Медленный повтор<small>После слова Печенька повторяет его медленно</small></div>
+        <label class="tog"><input type="checkbox" id="slowOn"><i></i></label></div>
+    </div>
+    <div class="group">
+      <div class="set"><button class="danger" id="resetBtn" type="button">Сбросить прогресс</button></div>
+    </div>
+    <div class="sheet-f">Lootix English · 100 уроков · уровни A1–B1</div>
+  </div>
+</div>
+
+<script src="/lessons.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- настройки и прогресс ---------- */
+const FIRST = {}; LESSONS.forEach(l => { if(!(l.level in FIRST)) FIRST[l.level] = l.n; });
+const S = Object.assign({level: 'A1', accent: 'gb', normal: true, ipa: true, slowRep: true, strict: 'normal'}, store.get('le_set', {}));
+const P = Object.assign({cur: {...FIRST}, done: {}}, store.get('le_prog', {}));
+const saveS = () => store.set('le_set', S), saveP = () => store.set('le_prog', P);
+const levelOf = id => LEVELS.find(l => l.id === id);
+const curLesson = () => LESSONS[(P.cur[S.level] || FIRST[S.level]) - 1];
+
+/* ---------- Печенька ---------- */
+function mascot(cls){
+  return `<svg class="logo mascot ${cls || ''}" viewBox="0 0 120 120" aria-hidden="true"><g clip-path="url(#kv-c)">
+    <rect width="120" height="120" fill="#1a7fe8"/>
+    <g filter="url(#kv-blur)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/>
+    <circle cx="58" cy="66" r="30" fill="#20a8d0"/><circle cx="108" cy="108" r="40" fill="#0b5fd6"/><circle cx="10" cy="110" r="26" fill="#2bbfae"/></g>
+    <ellipse cx="60" cy="8" rx="56" ry="20" fill="#fff" opacity=".28" filter="url(#kv-softer)"/>
+    <path d="M20 38q-3-13 8-21" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85" filter="url(#kv-soft)"/>
+    <circle cx="92" cy="22" r="6" fill="#fff" opacity=".7" filter="url(#kv-soft)"/><circle cx="100" cy="34" r="3" fill="#fff" opacity=".6" filter="url(#kv-soft)"/></g>
+    <g class="eyes"><rect class="eye" x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect class="eye" x="69" y="32" width="20" height="50" rx="10" fill="#fff"/>
+    <g class="glasses"> <path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/> <g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/> <path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g> <path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/> <g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/> <path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g> <path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/> <path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/> <path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/> <ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/> <ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/> <rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/> <path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/> <circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/> </g></g></svg>`;
+}
+$('#brandM').innerHTML = mascot(); $('#heroM').innerHTML = mascot(); $('#coachM').innerHTML = mascot('big');
+$('#heroM svg').style.cssText = 'width:100%;height:100%';
+$('#brandM svg').style.cssText = 'width:30px;height:30px';
+const EYE = new WeakMap(); let mouse = null, mouseT = -1e9, look = null;
+window.addEventListener('mousemove', e => { mouse = {x: e.clientX, y: e.clientY}; mouseT = performance.now(); }, {passive: true});
+(function tick(now){
+  for(const m of document.querySelectorAll('.mascot')){
+    const r = m.getBoundingClientRect(); if(!r.width) continue;
+    let s = EYE.get(m); if(!s){ s = {x:0, y:0, vx:0, vy:0, tx:0, ty:0, w:0}; EYE.set(m, s); }
+    const tgt = look || (mouse && now - mouseT < 2500 ? mouse : null);
+    if(tgt){ const dx = tgt.x - (r.left + r.width / 2), dy = tgt.y - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 120); s.tx = dx / d * 9 * k; s.ty = dy / d * 8 * k; }
+    else if(now > s.w){ const a = Math.random() * 6.28, R = Math.random() < .35 ? 0 : 3 + Math.random() * 6; s.tx = Math.cos(a) * R; s.ty = Math.sin(a) * R * .8; s.w = now + 1200 + Math.random() * 2800; }
+    s.vx = s.vx * .7 + (s.tx - s.x) * .16; s.vy = s.vy * .7 + (s.ty - s.y) * .16; s.x += s.vx; s.y += s.vy;
+    m.querySelector('.eyes').style.transform = `translate(${s.x.toFixed(2)}px,${s.y.toFixed(2)}px)`;
+  }
+  requestAnimationFrame(tick);
+})(0);
+(function blink(){
+  document.querySelectorAll('.mascot').forEach(m => { m.classList.add('blink'); setTimeout(() => m.classList.remove('blink'), 110); });
+  setTimeout(blink, 2500 + Math.random() * 3500);
+})();
+const coach = () => $('#coachM svg');
+function mood(k){
+  const m = coach(); if(!m) return;
+  m.classList.remove('jump', 'sad'); void m.getBoundingClientRect();
+  if(k === 'happy') m.classList.add('jump');
+  if(k === 'sad') m.classList.add('sad');
+}
+function lookAtBoard(){ const b = $('#board').getBoundingClientRect(); look = {x: b.left + b.width / 2, y: b.top + b.height / 2}; }
+
+/* ---------- голос ---------- */
+let RUN = 0;
+const STOP = 'stop';
+const alive = id => { if(id !== RUN) throw STOP; };
+let audio = null, talkRaf = 0;
+const ttsCache = new Map();
+function ttsUrl(text){
+  if(!ttsCache.has(text)) ttsCache.set(text, fetch('/api/tts', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})})
+    .then(r => r.ok ? r.blob() : null).then(b => b ? URL.createObjectURL(b) : null).catch(() => null));
+  return ttsCache.get(text);
+}
+function talking(on, level){ const m = coach(); if(m) m.style.transform = on ? `scale(${(1 + (level || 0) * .1).toFixed(3)},${(1 - (level || 0) * .04).toFixed(3)})` : ''; }
+let voices = [];
+function loadVoices(){ voices = speechSynthesis.getVoices(); }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(lang){
+  const want = lang === 'en' ? (S.accent === 'us' ? 'en-us' : 'en-gb') : 'ru';
+  const pref = lang === 'en' ? (S.accent === 'us' ? ['Samantha', 'Alex', 'Google US English', 'Ava', 'Allison'] : ['Daniel', 'Google UK English', 'Serena', 'Kate', 'Arthur'])
+                             : ['Milena', 'Yuri', 'Google русский'];
+  const vs = voices.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(want));
+  for(const p of pref){ const v = vs.find(x => x.name.includes(p)); if(v) return v; }
+  return vs[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang)) || null;
+}
+function speakBrowser(text, lang, rate){
+  return new Promise(res => {
+    if(!('speechSynthesis' in window)) return res();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(lang); if(v) u.voice = v;
+    u.lang = v ? v.lang : (lang === 'en' ? (S.accent === 'us' ? 'en-US' : 'en-GB') : 'ru-RU'); u.rate = rate || 1;
+    let t0 = performance.now(), fin = false;
+    const done = () => { if(fin) return; fin = true; cancelAnimationFrame(talkRaf); talking(false); res(); };
+    const pulse = () => { talking(true, .35 + .35 * Math.abs(Math.sin((performance.now() - t0) / 90))); talkRaf = requestAnimationFrame(pulse); };
+    u.onstart = () => { t0 = performance.now(); pulse(); };
+    u.onend = u.onerror = done;
+    speechSynthesis.speak(u);
+    setTimeout(done, 8000 + text.length * 120);
+  });
+}
+async function say(text, id){
+  if(L && L.skip) return;
+  $('#sayBox').textContent = ''; setStatus(text); $('#live').textContent = '';   // слова Печеньки — в строке над кнопками
+  const url = await ttsUrl(text);
+  if(id !== undefined) alive(id);
+  if(!url) return speakBrowser(text, 'ru');
+  return new Promise(res => {
+    stopAudio();
+    audio = new Audio(url);
+    let an = null;
+    try{
+      const ctx = say.ctx || (say.ctx = new (window.AudioContext || window.webkitAudioContext)());
+      const src = ctx.createMediaElementSource(audio); an = ctx.createAnalyser(); an.fftSize = 256;
+      src.connect(an); an.connect(ctx.destination); if(ctx.state === 'suspended') ctx.resume();
+    }catch(e){ an = null; }
+    const buf = new Uint8Array(128);
+    const loop = () => { if(an){ an.getByteTimeDomainData(buf); let s = 0; for(const v of buf) s = Math.max(s, Math.abs(v - 128)); talking(true, Math.min(1, s / 50)); }
+                         else talking(true, .5); talkRaf = requestAnimationFrame(loop); };
+    let fin = false;
+    const done = () => { if(fin) return; fin = true; cancelAnimationFrame(talkRaf); talking(false); res(); };
+    audio.onended = audio.onerror = done; audio._done = done;
+    audio.play().then(loop).catch(done);
+  });
+}
+function stopAudio(){ if(audio){ const d = audio._done; audio.pause(); audio = null; d && d(); } if('speechSynthesis' in window) speechSynthesis.cancel(); cancelAnimationFrame(talkRaf); talking(false); }
+const enRate = slow => (S.normal ? 1 : .8) * (slow ? .72 : .92);
+const sayEn = (text, slow) => (L && L.skip) ? Promise.resolve() : (setStatus(slow ? 'Слушайте медленно…' : 'Слушайте, как звучит…'), speakBrowser(text, 'en', enRate(slow)));
+
+/* ---------- распознавание ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function listen(lang, id){
+  return new Promise(res => {
+    if(!SR){ res(null); return; }
+    stopAudio();
+    let out = [], done = false;
+    const finish = v => { if(done) return; done = true; $('#micBtn').classList.remove('on'); $('#ring').classList.remove('listen'); try{ rec && rec.abort(); }catch(e){} rec = null; res(v); };
+    rec = new SR(); rec.lang = lang === 'en' ? 'en-US' : 'ru-RU'; rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = false;
+    rec.onresult = e => { const r = e.results[e.results.length - 1]; $('#live').textContent = r[0].transcript; if(r.isFinal){ out = [...r].map(a => a.transcript); out.conf = r[0].confidence; finish(out); } };
+    rec.onerror = e => { if(e.error === 'not-allowed' || e.error === 'service-not-allowed') finish(null); };
+    rec.onend = () => finish(out);
+    $('#micBtn').classList.add('on'); $('#ring').classList.add('listen'); $('#live').textContent = '';
+    setStatus(lang === 'en' ? 'Говорите по-английски…' : 'Слушаю…');
+    try{ rec.start(); }catch(e){ finish([]); }
+    setTimeout(() => finish(out), 10000);
+  });
+}
+function setStatus(t){ $('#status').textContent = t; }
+
+/* ---------- проверка произношения ---------- */
+const NUM = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '10': 'ten', '11': 'eleven', '12': 'twelve', '15': 'fifteen', '20': 'twenty', '50': 'fifty', '100': 'one hundred'};
+const SAME = {to: 'two', too: 'two', for: 'four', won: 'one', mister: 'mr', ok: 'okay'};
+function norm(s){
+  return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\bi'm\b/g, 'i am').replace(/\bit's\b/g, 'it is').replace(/\bdon't\b/g, 'do not')
+    .replace(/\bcan't\b/g, 'cannot').replace(/\bcan not\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/\blet's\b/g, 'let us')
+    .replace(/\bhaven't\b/g, 'have not').replace(/\bdoesn't\b/g, 'does not').replace(/\bthat's\b/g, 'that is').replace(/\bi'll\b/g, 'i will')
+    .replace(/\bi'd\b/g, 'i would').replace(/\bwe're\b/g, 'we are').replace(/\bthey're\b/g, 'they are').replace(/\byou're\b/g, 'you are')
+    .replace(/\bhe's\b/g, 'he is').replace(/\bshe's\b/g, 'she is').replace(/\bwhat's\b/g, 'what is').replace(/\bthere's\b/g, 'there is')
+    .replace(/-/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean).map(w => NUM[w] || w).join(' ');
+}
+function lev(a, b){
+  const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+  for(let j = 1; j <= b.length; j++) d[0][j] = j;
+  for(let i = 1; i <= a.length; i++) for(let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const CLEAR = {soft: .3, normal: .45, strict: .65};
+function judge(alts, it, strict = true){
+  // берём только ПЕРВЫЙ вариант распознавания: раньше засчитывались любые из пяти — так браузер «угадывал» правильное слово
+  const t = norm(it.en), tsame = t.split(' ').map(w => SAME[w] || w).join(' ');
+  const a = (alts && alts[0]) || '';
+  const n = norm(a), ns = n.split(' ').map(w => SAME[w] || w).join(' ');
+  let score = ns === tsame ? 1 : 1 - lev(ns, tsame) / Math.max(ns.length, tsame.length, 1);
+  if(t.split(' ').length === 1 && ns.split(' ').includes(tsame)) score = Math.max(score, .95);
+  const best = {score, heard: a, n: ns};
+  const hw = ns.split(' ');
+  best.missing = tsame.split(' ').filter(w => !hw.includes(w));
+  const textOk = score >= .86;
+  // чёткость: насколько браузер уверен в услышанном. Нечёткое произношение он часто «дотягивает» до правильного слова
+  const c = alts && typeof alts.conf === 'number' && alts.conf > 0 ? alts.conf : null;
+  best.clarity = c;
+  best.unclear = strict && textOk && c != null && c < CLEAR[S.strict || 'normal'];
+  best.ok = textOk && !best.unclear;
+  return best;
+}
+
+/* ---------- доска ---------- */
+function board(html){
+  $('#board').innerHTML = html; lookAtBoard();
+  // фон: текущее слово; в задании «переведите» — русское (чтобы не подсказать ответ), на слух — listen
+  const st = L && L.steps[L.pos];
+  let bg = 'well done';
+  if(st) bg = html.includes('class="en') ? st.it.en : st.type === 'choose' ? 'listen' : st.type === 'translate' ? st.it.ru : st.it.en;
+  setBg(bg);
+}
+let bgNow = '';
+function setBg(t){
+  if(t === bgNow) return; bgNow = t;
+  const el = $('#bgWord'); el.classList.add('fade');
+  setTimeout(() => { el.textContent = (t + ' ').repeat(8); el.classList.remove('fade'); }, 200);
+}
+function head(tag){ return `<div class="tag">${esc(tag)}</div><div class="prog">${L.pos + 1} / ${L.steps.length}</div>`; }
+const longCls = s => s.length > 16 ? ' long' : '';
+function wordCard(it, tag){
+  return head(tag) + `<div class="en chalk${longCls(it.en)}">${esc(it.en)}</div>${S.ipa ? `<div class="ipa">[${esc(it.ipa)}]</div>` : ''}
+    <div class="line"></div><div class="ru">${esc(it.ru)}</div><div class="heard" id="heard"></div>`;
+}
+function heard(text, ok, clarity){ const h = $('#heard'); if(h) h.innerHTML = text ? `Распознано: <b>«${esc(text)}»</b>${clarity != null ? ` · чёткость ${Math.round(clarity * 100)}%` : ''}` : ''; mark(ok); }
+function mark(ok){ $('#board').querySelectorAll('.mark').forEach(x => x.remove()); const m = document.createElement('div'); m.className = 'mark ' + (ok ? 'ok' : 'no'); m.textContent = ok ? 'Верно' : 'Неверно'; $('#board').appendChild(m); }
+function tipOnBoard(t){ $('#board').querySelectorAll('.tipb').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'tipb'; d.textContent = t; $('#board').appendChild(d); }
+
+/* ---------- урок ---------- */
+const PRAISE = ['Отлично!', 'Верно, звучит хорошо.', 'Да, именно так.', 'Хорошо получилось.', 'Правильно.'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let L = null;
+
+function plan(lesson){
+  const s = lesson.items.map(it => ({type: 'learn', it}));
+  shuffle(lesson.items).forEach((it, i) => s.push({type: i % 2 ? 'choose' : 'translate', it}));
+  return s;
+}
+function showLessonUI(on){
+  $('#home').hidden = on; $('#lessonV').hidden = !on; $('#dock').hidden = !on; $('#exitBtn').hidden = !on;
+  if(!on) $('#title').textContent = '';
+  setSide(false); $('#scroll').scrollTop = 0;
+}
+
+async function startLesson(lesson){
+  RUN++; const id = RUN;
+  L = {lesson, steps: plan(lesson), pos: 0, good: 0, review: [], told: new Set(), skip: false, t0: Date.now()};
+  showLessonUI(true);
+  $('#title').textContent = `Урок ${lesson.n} · ${lesson.title}`;
+  const intro = `Урок ${lesson.n}. Тема: ${lesson.title.toLowerCase()}.`;
+  [intro, 'Слушайте и повторяйте.', ...PRAISE].forEach(ttsUrl);
+  try{
+    board(`<div class="tag">Урок ${lesson.n} · ${esc(levelOf(lesson.level).name)}</div><div class="q">${esc(lesson.title)}</div><div class="line"></div>
+      <div class="ru">${lesson.items.map(i => esc(i.en)).join(' · ')}</div>`);
+    await say(intro + (lesson.n === 1 ? ' Я пишу слово на доске и произношу его, а вы повторяете.' : ''), id);
+    for(L.pos = 0; L.pos < L.steps.length; L.pos++){
+      alive(id); L.skip = false;
+      const st = L.steps[L.pos];
+      if(st.type === 'learn') await stepLearn(st.it, id);
+      else if(st.type === 'translate') await stepTranslate(st.it, id);
+      else await stepChoose(st.it, id);
+    }
+    await finish(id);
+  }catch(e){ if(e !== STOP) console.error(e); }
+}
+
+async function tryPronounce(it, id, maxTries){
+  let empty = 0;
+  for(let t = 0; t < maxTries; t++){
+    if(L.skip) return false;
+    const alts = await listen('en', id); alive(id);
+    if(L.skip) return false;
+    if(alts === null){ setStatus('Нет доступа к микрофону'); await say('Мне не слышно микрофон. Разрешите доступ к нему в браузере.', id); return false; }
+    if(!alts.length){
+      if(++empty > 2) return false;
+      await say(pick(['Я вас не услышал. Скажите погромче.', 'Не расслышал. Повторите, пожалуйста.']), id); t--; continue;
+    }
+    const j = judge(alts, it);
+    heard(j.heard, j.ok, j.clarity);
+    if(j.ok){ L.unclearN = 0; mood('happy'); setStatus('Верно'); await say(pick(PRAISE), id); return true; }
+    mood('sad'); setStatus('Почти — послушайте подсказку');
+    const snd = (it.snd || []).find(k => !L.told.has(it.en + k));
+    if(j.unclear && (L.unclearN = (L.unclearN || 0) + 1) >= 2){   // правильное слово, но второй раз нечётко — засчитываем
+      L.unclearN = 0; heard(j.heard, true, j.clarity); mood('happy'); setStatus('Засчитано');
+      await say('Засчитываю. Слово правильное, только постарайтесь произносить его чуть чётче.', id); return true;
+    }
+    if(j.unclear){                                          // слово узнаётся, но звучит нечётко
+      const tip = snd && SOUNDS[snd] ? (L.told.add(it.en + snd), SOUNDS[snd]) : 'Говорите медленнее и чётче, проговаривая каждый звук.';
+      tipOnBoard('Звучит нечётко. ' + tip);
+      await say('Слово узнаётся, но звучит не совсем чисто. ' + tip, id);
+      await sayEn(it.en, true); alive(id);
+      continue;
+    }
+    if(snd && SOUNDS[snd]){ L.told.add(it.en + snd); tipOnBoard(SOUNDS[snd]); await say('Почти. ' + SOUNDS[snd], id); }
+    else if(j.missing.length && j.missing.length < norm(it.en).split(' ').length){
+      tipOnBoard('Не прозвучало: ' + j.missing.join(', ')); await say('Почти. Одно слово не прозвучало. Послушайте ещё раз.', id);
+    } else await say(pick(['Почти. Послушайте ещё раз, медленно.', 'Немного не так. Послушайте внимательно.']), id);
+    await sayEn(it.en, true); alive(id);
+  }
+  return false;
+}
+
+async function stepLearn(it, id){
+  board(wordCard(it, it.en.includes(' ') ? 'Новая фраза' : 'Новое слово'));
+  ttsUrl(`Как по-английски «${it.ru}»?`);
+  await say(L.pos === 0 ? 'Слушайте и повторяйте.' : pick(['Следующее.', 'Дальше.', 'Теперь это.']), id);
+  await sayEn(it.en); alive(id); await sleep(250);
+  if(S.slowRep){ await sayEn(it.en, true); alive(id); }
+  const ok = await tryPronounce(it, id, 3);
+  if(ok) L.good++;
+  else if(!L.skip){ L.review.push(it); await say('Ничего страшного. Вернёмся к этому в повторении.', id); }
+}
+
+async function stepTranslate(it, id){
+  board(head('Задание: перевод') + `<div class="q">Как по-английски:</div><div class="line"></div><div class="ru">${esc(it.ru)}</div><div class="heard" id="heard"></div>`);
+  await say(`Как по-английски «${it.ru}»?`, id);
+  const alts = await listen('en', id); alive(id);
+  if(L.skip) return;
+  const j = judge(alts || [], it, false);                     // тут проверяем, знает ли слово; произношение — следующим шагом
+  if(j.ok){ heard(j.heard, true); mood('happy'); L.good++; await say(pick(PRAISE), id); return; }
+  heard(j.heard, false); mood('sad');
+  board(wordCard(it, 'Правильный ответ'));
+  await say('Правильно так. Повторите.', id);
+  await sayEn(it.en, true); alive(id);
+  if(await tryPronounce(it, id, 2)) L.good++;
+}
+
+const NTH = [['перв', 'один', '1'], ['втор', 'два', '2'], ['трет', 'три', '3']];
+async function stepChoose(it, id){
+  const others = shuffle(L.lesson.items.filter(x => x !== it)).slice(0, 2);
+  const opts = shuffle([it, ...others]);
+  board(head('Задание: на слух') + `<div class="q">Что означает услышанное?</div>
+    <div class="choices">${opts.map((o, i) => `<button type="button" data-i="${i}"><small>${i + 1}</small>${esc(o.ru)}</button>`).join('')}</div>`);
+  ttsUrl(`Это было: «${it.ru}».`);
+  await say('Послушайте и назовите перевод или номер варианта.', id);
+  await sayEn(it.en); alive(id);
+  let chosen = null;
+  const tap = new Promise(r => $('#board').querySelectorAll('.choices button').forEach(b => b.onclick = () => { chosen = +b.dataset.i; try{ rec && rec.abort(); }catch(e){} r(); }));
+  for(let t = 0; t < 2 && chosen === null && !L.skip; t++){
+    const alts = await Promise.race([listen('ru', id), tap.then(() => [])]); alive(id);
+    if(chosen !== null) break;
+    const txt = ' ' + (alts || []).join(' ').toLowerCase().replace(/ё/g, 'е') + ' ';
+    opts.forEach((o, i) => {
+      const key = o.ru.toLowerCase().replace(/ё/g, 'е').replace(/[^а-я ]/g, '').trim().split(' ').slice(0, 2).join(' ');
+      if(chosen === null && ((key && txt.includes(key)) || NTH[i].some(k => new RegExp('(^|\\s)' + k).test(txt)))) chosen = i;
+    });
+    if(chosen === null && !L.skip) await say(t ? 'Нажмите на вариант ответа.' : 'Не понял ответ. Назовите перевод или номер.', id);
+    if(chosen === null && t === 1) await tap;
+  }
+  if(L.skip || chosen === null) return;
+  const btns = $('#board').querySelectorAll('.choices button'), right = opts.indexOf(it);
+  btns[right].classList.add('ok');
+  if(chosen === right){ mood('happy'); L.good++; await say(pick(PRAISE), id); }
+  else { btns[chosen].classList.add('no'); mood('sad'); await say(`Это было: «${it.ru}».`, id); await sayEn(it.en, true); }
+  await sleep(400);
+}
+
+async function finish(id){
+  const total = L.steps.length, pct = Math.round(L.good / total * 100), lesson = L.lesson;
+  P.done[lesson.n] = Math.max(P.done[lesson.n] || 0, pct);
+  P.min = P.min || {}; P.min[today()] = (P.min[today()] || 0) + Math.min(60, (Date.now() - L.t0) / 60000);   // минуты для плиток
+  const after = LESSONS[lesson.n] || null;                                   // следующий по порядку
+  const next = after && after.level === lesson.level ? after : null;
+  if(next) P.cur[lesson.level] = next.n;
+  saveP(); renderSide();
+  board(`<div class="final"><div class="tag">Урок ${lesson.n} завершён</div><div class="q">${esc(lesson.title)}</div><div class="line"></div>
+    <div class="score">${pct}%</div><div class="ru">верных ответов: ${L.good} из ${total}</div>
+    ${L.review.length ? `<div class="tipb">Повторить: ${L.review.map(x => esc(x.en)).join(', ')}</div>` : ''}
+    <div class="acts">${after ? `<button class="p cookie" type="button" id="nextL">${next ? 'Следующий урок' : 'Перейти на уровень ' + esc(after.level)}</button>` : ''}
+    <button class="s" type="button" id="againL">Повторить урок</button><button class="s" type="button" id="homeL">На главную</button></div></div>`);
+  if(after) $('#nextL').onclick = () => { if(!next){ S.level = after.level; saveS(); renderSide(); } startLesson(after); };
+  $('#againL').onclick = () => startLesson(lesson);
+  $('#homeL').onclick = exitLesson;
+  setStatus('Урок завершён'); $('#live').textContent = '';
+  mood('happy');
+  await say(pct >= 80 ? 'Урок завершён. Отличный результат.' : pct >= 50 ? 'Урок завершён. Хороший результат, трудные места стоит повторить.' : 'Урок завершён. Давайте повторим его ещё раз — так запомнится лучше.', id);
+}
+
+function exitLesson(){
+  RUN++; stopAudio(); try{ rec && rec.abort(); }catch(e){}
+  L = null; look = null; showLessonUI(false); renderHome();
+}
+
+/* ---------- кнопки урока ---------- */
+$('#exitBtn').onclick = exitLesson;
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if(!$('#settings').hidden) closeS(); else if(L) exitLesson(); } });
+$('#replayBtn').onclick = () => { const st = L && L.steps[L.pos]; if(st){ try{ rec && rec.abort(); }catch(e){} speakBrowser(st.it.en, 'en', enRate(true)); } };
+$('#skipBtn').onclick = () => { if(!L) return; L.skip = true; stopAudio(); try{ rec && rec.abort(); }catch(e){} };
+$('#micBtn').onclick = () => { if(rec){ try{ rec.stop(); }catch(e){} } else stopAudio(); };
+
+/* ---------- главная и боковая панель ---------- */
+function setSide(){}                                   // боковой панели нет: всё на одном экране
+const today = () => new Date().toISOString().slice(0, 10);
+function streak(){
+  const days = new Set(Object.keys(P.min || {}));
+  let n = 0, d = new Date();
+  if(!days.has(today())) d.setDate(d.getDate() - 1);           // сегодня ещё не занимались — считаем со вчера
+  while(days.has(d.toISOString().slice(0, 10))){ n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function weekMinutes(){
+  let m = 0; const d = new Date();
+  for(let i = 0; i < 7; i++){ m += (P.min || {})[d.toISOString().slice(0, 10)] || 0; d.setDate(d.getDate() - 1); }
+  return Math.round(m);
+}
+const plural = (n, a, b, c) => { const k = n % 10, h = n % 100; return k === 1 && h !== 11 ? a : k >= 2 && k <= 4 && (h < 12 || h > 14) ? b : c; };
+function renderSide(){
+  const lv = levelOf(S.level); $('#lvlPill').textContent = `${lv.id} · ${lv.name}`;
+  const inLvl = LESSONS.filter(x => x.level === S.level), doneLvl = inLvl.filter(x => P.done[x.n] != null).length;
+  const pct = Math.round(doneLvl / inLvl.length * 100), scores = Object.values(P.done);
+  const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+  const st = streak(), wm = weekMinutes();
+  const wk = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return (P.min || {})[d.toISOString().slice(0, 10)] ? '<s class="on"></s>' : '<s></s>'; }).join('');
+  if($('#tiles')) $('#tiles').innerHTML = `
+    <span><i class="rg" style="background:conic-gradient(#1a7fe8 0 ${pct}%, rgba(0,0,0,.1) ${pct}%)"></i>${lv.id} · ${pct}%</span>
+    <span>${st} ${plural(st, 'день', 'дня', 'дней')} подряд</span>
+    <span>${wm} мин за неделю</span>
+    <span>результат ${avg == null ? '—' : avg + '%'}</span>
+    <span>${Object.keys(P.done).length} / ${LESSONS.length} уроков</span>`;
+}
+function homeWords(level){
+  // слова только этого уровня (из его уроков), свой порядок у каждого уровня
+  const ws = []; LESSONS.filter(l => l.level === level).forEach(l => l.items.forEach(i => { const w = i.en.replace(/[?!.,]/g, ''); if(w.split(' ').length <= 2) ws.push(w.toLowerCase()); }));
+  let seed = [...level].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for(let i = ws.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [ws[i], ws[j]] = [ws[j], ws[i]]; }
+  return ws.slice(0, 40).join(' ');
+}
+function renderHome(){
+  renderSide();
+  const hb = $('#homeBg');
+  if(hb.dataset.level !== S.level){ hb.dataset.level = S.level; hb.style.opacity = 0; setTimeout(() => { hb.textContent = homeWords(S.level); hb.style.opacity = 1; }, hb.textContent ? 250 : 0); }
+  const l = curLesson(), doneAll = Object.keys(P.done).length;
+  $('#capL').textContent = `Урок ${l.n} · ${l.title}`;
+  $('#goBtn').lastChild.textContent = doneAll ? 'Продолжить урок' : 'Начать первый урок';
+  $('#pbI').style.width = Math.round(doneAll / LESSONS.length * 100) + '%';
+}
+$('#goBtn').onclick = () => startLesson(curLesson());
+
+/* ---------- настройки (как в Lootix Mini) ---------- */
+function renderS(){
+  const lv = levelOf(S.level), ls = LESSONS.filter(x => x.level === lv.id);
+  $('#lvlHint').textContent = `${lv.name}: ${lv.hint} · уроки ${ls[0].n}–${ls[ls.length - 1].n}`;
+  document.querySelectorAll('#segLvl button').forEach(b => b.classList.toggle('on', b.dataset.v === S.level));
+  document.querySelectorAll('#segAcc button').forEach(b => b.classList.toggle('on', b.dataset.v === S.accent));
+  document.querySelectorAll('#segSpd button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === S.normal));
+  document.querySelectorAll('#segStrict button').forEach(b => b.classList.toggle('on', b.dataset.v === S.strict));
+  $('#ipaOn').checked = S.ipa; $('#slowOn').checked = S.slowRep;
+}
+function openS(){ $('#settings').hidden = false; renderS(); }
+function closeS(){ $('#settings').hidden = true; }
+$('#gear').onclick = openS;
+$('#setX').onclick = closeS;
+$('#settings').addEventListener('click', e => { if(e.target.id === 'settings') closeS(); });
+document.querySelectorAll('#segLvl button').forEach(b => b.onclick = () => { S.level = b.dataset.v; saveS(); renderS(); if(!L) renderHome(); else renderSide(); });
+document.querySelectorAll('#segAcc button').forEach(b => b.onclick = () => { S.accent = b.dataset.v; saveS(); renderS(); speakBrowser('Hello', 'en', enRate()); });
+document.querySelectorAll('#segStrict button').forEach(b => b.onclick = () => { S.strict = b.dataset.v; saveS(); renderS(); });
+document.querySelectorAll('#segSpd button').forEach(b => b.onclick = () => { S.normal = b.dataset.v === '1'; saveS(); renderS(); });
+$('#ipaOn').onchange = e => { S.ipa = e.target.checked; saveS(); };
+$('#slowOn').onchange = e => { S.slowRep = e.target.checked; saveS(); };
+$('#resetBtn').onclick = () => { if(confirm('Сбросить весь прогресс? Это нельзя отменить.')){ P.cur = {...FIRST}; P.done = {}; saveP(); closeS(); if(L) exitLesson(); else renderHome(); } };
+
+if(!SR) $('#noSpeech').hidden = false;
+renderHome();
+</script>
+</body>
+</html>

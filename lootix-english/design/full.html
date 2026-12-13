@@ -1,0 +1,483 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{background:#e9ebef;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:#1d1d1f;padding:36px}
+h1{font-size:32px;letter-spacing:-.03em}h1+p{margin:6px 0 26px;color:#86868b;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,700px);gap:30px 34px}
+.row{display:flex;gap:16px;align-items:flex-end}.cap{margin-top:12px}.cap b{font-size:16px}.cap b span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;margin-right:8px;color:#fff;font-size:12px;background:linear-gradient(120deg,#3ccf7c,#27c3c0 38%,#1a7fe8 78%,#0b5fd6)}
+.cap p{color:#6e6e73;font-size:13px;margin-top:4px;line-height:1.4}
+.desk{position:relative;width:520px;height:330px;border-radius:14px;overflow:hidden;display:flex;background:#fbfbfd;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.13);font-size:11px}
+.ph{position:relative;width:164px;height:330px;border-radius:26px;overflow:hidden;background:#fbfbfd;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.13);display:flex;flex-direction:column;align-items:center;padding:30px 12px 0}
+.mm{filter:drop-shadow(0 8px 14px rgba(10,132,255,.28));flex:none}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:9px;padding:7px 10px;font-weight:600;color:#fff;background:linear-gradient(120deg,#3ccf7c 0%,#27c3c0 38%,#20a8d0 58%,#1a7fe8 78%,#0b5fd6);box-shadow:0 5px 12px rgba(26,127,232,.28)}
+.go.big{display:flex;width:100%;padding:11px;font-size:13px;border-radius:11px;margin-top:12px}
+.sd{width:140px;flex:none;padding:12px 9px;display:flex;flex-direction:column;gap:4px;background:rgba(245,245,247,.9);border-right:1px solid #e5e5ea}
+.br{display:flex;align-items:center;gap:6px;margin-bottom:6px}.br b{font-size:11.5px}.sd .go{width:100%;font-size:10px}
+.sh{font-size:8.5px;font-weight:600;color:#86868b;letter-spacing:.06em;margin-top:10px}.st{display:flex;justify-content:space-between;padding:3px 2px;color:#424245}.st b{color:#1d1d1f}
+.sb{height:4px;border-radius:4px;background:rgba(0,0,0,.07);margin-top:4px}.sb i{display:block;height:100%;width:28%;border-radius:4px;background:linear-gradient(90deg,#3ccf7c,#1a7fe8)}.ft{margin-top:auto;text-align:right;color:#86868b}
+.mn{flex:1;padding:18px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.hm{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px}.hm h2{font-size:22px;letter-spacing:-.03em}.hm h2 em{font-style:normal;background:linear-gradient(90deg,#30a46c,#0a84ff 60%,#5e5ce6);-webkit-background-clip:text;color:transparent}
+.cd{width:100%;background:#fff;border:1px solid #e5e5ea;border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}.cd small{font-size:8.5px;font-weight:600;color:#86868b;letter-spacing:.06em}.cd h3{font-size:17px;margin:4px 0 6px}
+.ws{display:flex;gap:4px;flex-wrap:wrap}.ws span{font-size:9px;background:#f2f3f5;border-radius:99px;padding:3px 7px;color:#424245}
+/* урок на телефоне */
+.bgw{position:absolute;inset:-4px -10px;font:800 58px/.84 -apple-system,system-ui;letter-spacing:-.075em;color:#eceef2;word-break:break-word}
+.cl{position:relative;width:100%;background:#fff;border-radius:16px;padding:10px 10px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.cl:after{content:"";position:absolute;left:50%;bottom:-6px;width:13px;height:13px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.cl small{display:block;font-size:7.5px;font-weight:600;color:#86868b;letter-spacing:.06em;text-align:left}.cl b{display:block;font-size:22px;letter-spacing:-.05em;margin-top:2px}.cl em{font-style:normal;font-size:9px;color:#86868b}
+.lm{position:relative;margin-top:14px}.sy{position:relative;font-size:10px;color:#424245;margin-top:auto;margin-bottom:8px}
+.mic{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-bottom:16px;background:linear-gradient(120deg,#3ccf7c 0%,#27c3c0 38%,#20a8d0 58%,#1a7fe8 78%,#0b5fd6);box-shadow:0 6px 14px rgba(26,127,232,.35)}
+/* 2 графит */
+.v2 .desk,.v2 .ph{background:#16181d;color:#e8eaed}.v2 .sd{background:#1d2026;border-color:#2a2e35}.v2 .st,.v2 .ws span{color:#b4b8bf}.v2 .st b{color:#fff}.v2 .ws span{background:#262a31}
+.v2 .cd,.v2 .cl{background:#1f232a;border-color:#2c3038;box-shadow:none}.v2 .bgw{color:#1e2127}.v2 .sy{color:#b4b8bf}.v2 .sb{background:#2a2e35}
+/* 3 шапка */
+.v3 .mn{justify-content:flex-start;padding:0}.v3 .band{width:100%;display:flex;align-items:center;gap:16px;padding:26px 26px;color:#fff;background:radial-gradient(60% 90% at 10% 0%,rgba(255,255,255,.25),transparent 70%),linear-gradient(120deg,#3ccf7c 0%,#27c3c0 35%,#20a8d0 55%,#1a7fe8 78%,#0b5fd6)}
+.v3 .band small{font-size:9px;font-weight:600;letter-spacing:.06em;opacity:.85}.v3 .band h2{font-size:26px;letter-spacing:-.03em;margin:2px 0 8px}.v3 .go.wb{background:#fff;color:#1a7fe8;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.v3 .tiles{display:flex;gap:10px;padding:18px 24px;width:100%}.v3 .tiles div{flex:1;background:#fff;border:1px solid #e5e5ea;border-radius:12px;padding:12px}.v3 .tiles b{display:block;font-size:20px}.v3 .tiles span{color:#86868b}
+.v3 .ph .bgw{color:#e6f4f1}
+/* 4 журнал */
+.v4 .desk,.v4 .ph{background:#f7f3ec}.v4 .mn{justify-content:flex-start;align-items:stretch;padding:20px 28px}.v4 .mast{display:flex;justify-content:space-between;border-bottom:2px solid #1d1d1f;padding-bottom:6px;font-family:Georgia,serif}
+.v4 .mast b{letter-spacing:.18em;font-size:12px}.v4 .ed{display:flex;gap:18px;align-items:center;margin-top:28px}.v4 .num{font:700 110px/0.8 Georgia,serif;letter-spacing:-.05em}.v4 h2{font:700 30px Georgia,serif;letter-spacing:-.02em}
+.v4 .ed p{font:13px/1.45 Georgia,serif;color:#55524c;margin:6px 0 12px;max-width:200px}.v4 .go{border-radius:0;background:#1d1d1f;box-shadow:none}.v4 .bgw{color:#ece5d8;font-family:Georgia,serif}
+.v4 .cl{border-radius:2px;border:1.5px solid #1d1d1f;box-shadow:none;background:#fffdf9}.v4 .cl b{font-family:Georgia,serif;letter-spacing:-.02em}.v4 .cl:after{border-right:1.5px solid #1d1d1f;border-bottom:1.5px solid #1d1d1f;border-radius:0}
+/* 5 дашборд */
+.v5 .grid4{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.v5 .grid4>div{background:#fff;border:1px solid #e5e5ea;border-radius:12px;padding:12px;min-height:96px}
+.v5 .grid4 b{display:block;font-size:20px;letter-spacing:-.03em}.v5 .grid4 span{color:#86868b}.v5 .ring{position:relative}.v5 .ring i{position:absolute;right:12px;top:12px;width:48px;height:48px;border-radius:50%;background:conic-gradient(#1a7fe8 0 28%,#eef0f3 28%)}
+.v5 .ring i:after{content:"";position:absolute;inset:6px;background:#fff;border-radius:50%}.v5 .nx small{font-size:8.5px;color:#86868b;font-weight:600;letter-spacing:.06em}.v5 .nx b{font-size:13px!important;margin:4px 0 8px}
+/* 6 один экран */
+.v6 .mn{justify-content:flex-start}.v6 .tp{width:100%;display:flex;justify-content:space-between;font-size:12px}.v6 .cen{width:260px;margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.v6 .cen small{font-size:9px;font-weight:600;color:#86868b;letter-spacing:.06em}.v6 .pb{width:100%;height:4px;border-radius:4px;background:#e5e5ea;margin-top:8px}.v6 .pb i{display:block;width:28%;height:100%;border-radius:4px;background:linear-gradient(90deg,#3ccf7c,#1a7fe8)}
+/* 7 стекло */
+.v7 .desk,.v7 .ph{background:#eef3f8}.v7 .bl{position:absolute;border-radius:50%;filter:blur(40px);opacity:.6}.v7 .a{width:260px;height:260px;background:#3ccf7c;left:-60px;top:-80px}.v7 .b{width:240px;height:240px;background:#27c3c0;right:-60px;top:60px}.v7 .c{width:280px;height:280px;background:#1a7fe8;left:180px;bottom:-160px}
+.v7 .sd,.v7 .cd{position:relative;background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px)}.v7 .ph{background:linear-gradient(160deg,#c6f0dc,#cfeef0 40%,#cfe3fb)}.v7 .bgw{color:rgba(255,255,255,.45)}.v7 .cl{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px)}
+/* 8 тёмно-синий */
+.v8 .sd{background:#0f1b33;border:0;color:#cfd8ea}.v8 .sd .st{color:#9fb0cf}.v8 .sd .st b,.v8 .br b{color:#fff}.v8 .sb{background:#22304d}.v8 .mn{justify-content:flex-start;align-items:stretch}
+.v8 .tb{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e5ea;padding-bottom:10px;margin-bottom:20px}.v8 .tb b{font-size:15px}.v8 .tb span{color:#86868b}.v8 .cd{border-radius:8px}.v8 .go{border-radius:6px}
+.v8 .ph{background:#f4f6fa}.v8 .cl{border-radius:8px}
+/* 9 тёплый */
+.v9 .desk,.v9 .ph{background:#f6f1ea}.v9 .sd{background:#efe8de;border-color:#e3d9cc}.v9 .cd{border-color:#eadfd1;border-radius:18px;box-shadow:0 8px 24px rgba(120,90,50,.08)}.v9 .ws span{background:#f3ece2}.v9 .bgw{color:#ede4d8}.v9 .cl{border-radius:20px}
+/* 10 маршрут */
+.v10 .mn{justify-content:flex-start}.v10 .tp{width:100%;display:flex;justify-content:space-between;font-size:12px}.v10 .road{position:relative;margin:24px 0 6px}.v10 .pin{position:absolute;left:236px;top:58px}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs><clipPath id="kc"><path d="M117.0 60.0L116.9 61.0L116.7 62.0L116.3 63.0L115.8 63.9L115.2 64.8L114.5 65.7L113.6 66.6L112.8 67.4L111.9 68.2L110.9 69.0L110.0 69.7L109.2 70.4L108.3 71.2L107.6 71.9L106.9 72.6L106.4 73.3L106.0 74.1L105.7 74.8L105.4 75.6L105.4 76.5L105.4 77.4L105.5 78.4L105.7 79.4L105.9 80.4L106.2 81.5L106.5 82.7L106.8 83.8L107.0 85.0L107.3 86.2L107.4 87.4L107.5 88.5L107.4 89.6L107.3 90.7L107.0 91.7L106.6 92.7L106.1 93.5L105.5 94.3L104.7 94.9L103.8 95.5L102.9 96.0L101.8 96.3L100.7 96.6L99.5 96.9L98.3 97.0L97.1 97.1L95.9 97.2L94.8 97.3L93.6 97.3L92.5 97.4L91.5 97.6L90.6 97.8L89.7 98.0L88.9 98.4L88.2 98.8L87.6 99.4L87.0 100.0L86.5 100.8L86.0 101.6L85.5 102.5L85.1 103.5L84.7 104.6L84.3 105.7L83.8 106.8L83.4 107.9L82.8 109.0L82.3 110.0L81.6 111.0L81.0 111.9L80.2 112.7L79.4 113.3L78.5 113.8L77.6 114.2L76.6 114.4L75.6 114.5L74.6 114.5L73.5 114.3L72.5 114.0L71.4 113.6L70.3 113.0L69.3 112.5L68.2 111.9L67.2 111.2L66.2 110.6L65.3 110.0L64.3 109.4L63.4 108.9L62.5 108.5L61.7 108.2L60.8 108.1L60.0 108.0L59.2 108.1L58.3 108.2L57.5 108.5L56.6 108.9L55.7 109.4L54.7 110.0L53.8 110.6L52.8 111.2L51.8 111.9L50.7 112.5L49.7 113.0L48.6 113.6L47.5 114.0L46.5 114.3L45.4 114.5L44.4 114.5L43.4 114.4L42.4 114.2L41.5 113.8L40.6 113.3L39.8 112.7L39.0 111.9L38.4 111.0L37.7 110.0L37.2 109.0L36.6 107.9L36.2 106.8L35.7 105.7L35.3 104.6L34.9 103.5L34.5 102.5L34.0 101.6L33.5 100.8L33.0 100.0L32.4 99.4L31.8 98.8L31.1 98.4L30.3 98.0L29.4 97.8L28.5 97.6L27.5 97.4L26.4 97.3L25.2 97.3L24.1 97.2L22.9 97.1L21.7 97.0L20.5 96.9L19.3 96.6L18.2 96.3L17.1 96.0L16.2 95.5L15.3 94.9L14.5 94.3L13.9 93.5L13.4 92.7L13.0 91.7L12.7 90.7L12.6 89.6L12.5 88.5L12.6 87.4L12.7 86.2L13.0 85.0L13.2 83.8L13.5 82.7L13.8 81.5L14.1 80.4L14.3 79.4L14.5 78.4L14.6 77.4L14.6 76.5L14.6 75.6L14.3 74.8L14.0 74.1L13.6 73.3L13.1 72.6L12.4 71.9L11.7 71.2L10.8 70.4L10.0 69.7L9.1 69.0L8.1 68.2L7.2 67.4L6.4 66.6L5.5 65.7L4.8 64.8L4.2 63.9L3.7 63.0L3.3 62.0L3.1 61.0L3.0 60.0L3.1 59.0L3.3 58.0L3.7 57.0L4.2 56.1L4.8 55.2L5.5 54.3L6.4 53.4L7.2 52.6L8.1 51.8L9.1 51.0L10.0 50.3L10.8 49.6L11.7 48.8L12.4 48.1L13.1 47.4L13.6 46.7L14.0 45.9L14.3 45.2L14.6 44.4L14.6 43.5L14.6 42.6L14.5 41.6L14.3 40.6L14.1 39.6L13.8 38.5L13.5 37.3L13.2 36.2L13.0 35.0L12.7 33.8L12.6 32.6L12.5 31.5L12.6 30.4L12.7 29.3L13.0 28.3L13.4 27.3L13.9 26.5L14.5 25.7L15.3 25.1L16.2 24.5L17.1 24.0L18.2 23.7L19.3 23.4L20.5 23.1L21.7 23.0L22.9 22.9L24.1 22.8L25.2 22.7L26.4 22.7L27.5 22.6L28.5 22.4L29.4 22.2L30.3 22.0L31.1 21.6L31.8 21.2L32.4 20.6L33.0 20.0L33.5 19.2L34.0 18.4L34.5 17.5L34.9 16.5L35.3 15.4L35.7 14.3L36.2 13.2L36.6 12.1L37.2 11.0L37.7 10.0L38.4 9.0L39.0 8.1L39.8 7.3L40.6 6.7L41.5 6.2L42.4 5.8L43.4 5.6L44.4 5.5L45.4 5.5L46.5 5.7L47.5 6.0L48.6 6.4L49.7 7.0L50.7 7.5L51.8 8.1L52.8 8.8L53.8 9.4L54.7 10.0L55.7 10.6L56.6 11.1L57.5 11.5L58.3 11.8L59.2 11.9L60.0 12.0L60.8 11.9L61.7 11.8L62.5 11.5L63.4 11.1L64.3 10.6L65.3 10.0L66.2 9.4L67.2 8.8L68.2 8.1L69.3 7.5L70.3 7.0L71.4 6.4L72.5 6.0L73.5 5.7L74.6 5.5L75.6 5.5L76.6 5.6L77.6 5.8L78.5 6.2L79.4 6.7L80.2 7.3L81.0 8.1L81.6 9.0L82.3 10.0L82.8 11.0L83.4 12.1L83.8 13.2L84.3 14.3L84.7 15.4L85.1 16.5L85.5 17.5L86.0 18.4L86.5 19.2L87.0 20.0L87.6 20.6L88.2 21.2L88.9 21.6L89.7 22.0L90.6 22.2L91.5 22.4L92.5 22.6L93.6 22.7L94.8 22.7L95.9 22.8L97.1 22.9L98.3 23.0L99.5 23.1L100.7 23.4L101.8 23.7L102.9 24.0L103.8 24.5L104.7 25.1L105.5 25.7L106.1 26.5L106.6 27.3L107.0 28.3L107.3 29.3L107.4 30.4L107.5 31.5L107.4 32.6L107.3 33.8L107.0 35.0L106.8 36.2L106.5 37.3L106.2 38.5L105.9 39.6L105.7 40.6L105.5 41.6L105.4 42.6L105.4 43.5L105.4 44.4L105.7 45.2L106.0 45.9L106.4 46.7L106.9 47.4L107.6 48.1L108.3 48.8L109.2 49.6L110.0 50.3L110.9 51.0L111.9 51.8L112.8 52.6L113.6 53.4L114.5 54.3L115.2 55.2L115.8 56.1L116.3 57.0L116.7 58.0L116.9 59.0Z"/></clipPath>
+<filter id="kb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="gl-tint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/>
+<stop offset=".55" stop-color="#dff1ff" stop-opacity=".12"/><stop offset="1" stop-color="#9fd3ff" stop-opacity=".22"/></linearGradient>
+<linearGradient id="gl-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f36"/><stop offset="1" stop-color="#0d0f13"/></linearGradient>
+<clipPath id="gl-cl"><path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z"/></clipPath><clipPath id="gl-cr"><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z"/></clipPath></defs></svg>
+<h1>Lootix English — 10 вариантов всего дизайна</h1><p>Слева главная на компьютере, справа урок на телефоне. Печенька в деловых очках во всех вариантах. Назовите номер.</p>
+<div class="grid"><div class="v1"><div class="row"><div class="desk"><div class="sd"><div class="br"><svg width="18" height="18" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><b>Lootix English</b></div><div class="go">▶ Продолжить урок</div>
+<div class="sh">ПРОГРЕСС</div><div class="st"><span>Уровень</span><b>A1</b></div><div class="st"><span>Пройдено</span><b>11 / 40</b></div><div class="st"><span>Результат</span><b>86%</b></div>
+<div class="sb"><i></i></div><div class="ft">⚙︎</div></div><div class="mn"><div class="hm"><svg width="52" height="52" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><h2>Английский <em>голосом</em></h2></div><div class="cd"><small>УРОК 12 ИЗ 100 · A1</small><h3>Погода</h3><div class="ws"><span>hello</span><span>good morning</span><span>thank you</span><span>please</span></div><div class="go big">▶ Продолжить урок</div></div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>1</span>Светлый Apple</b><p>Нынешний стиль: боковая панель, белая карточка урока, кнопки в цветах Печеньки.</p></div></div><div class="v2"><div class="row"><div class="desk"><div class="sd"><div class="br"><svg width="18" height="18" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><b>Lootix English</b></div><div class="go">▶ Продолжить урок</div>
+<div class="sh">ПРОГРЕСС</div><div class="st"><span>Уровень</span><b>A1</b></div><div class="st"><span>Пройдено</span><b>11 / 40</b></div><div class="st"><span>Результат</span><b>86%</b></div>
+<div class="sb"><i></i></div><div class="ft">⚙︎</div></div><div class="mn"><div class="hm"><svg width="52" height="52" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><h2>Английский <em>голосом</em></h2></div><div class="cd"><small>УРОК 12 ИЗ 100 · A1</small><h3>Погода</h3><div class="ws"><span>hello</span><span>good morning</span><span>thank you</span><span>please</span></div><div class="go big">▶ Продолжить урок</div></div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>2</span>Графит</b><p>Тёмная тема: графитовый фон, светлые надписи, яркие кнопки Печеньки.</p></div></div><div class="v3"><div class="row"><div class="desk"><div class="mn"><div class="band"><svg width="60" height="60" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><div><small>УРОК 12 ИЗ 100</small><h2>Погода</h2><div class="go wb">▶ Продолжить урок</div></div></div><div class="tiles"><div><b>A1</b><span>уровень</span></div><div><b>11</b><span>пройдено</span></div><div><b>86%</b><span>результат</span></div></div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>3</span>Шапка-градиент</b><p>Сверху широкая полоса в цветах Печеньки, ниже — белые карточки прогресса.</p></div></div><div class="v4"><div class="row"><div class="desk"><div class="mn"><div class="mast"><b>LOOTIX ENGLISH</b><span>№ 12 · A1</span></div><div class="ed"><div class="num">12</div><div><h2>Погода</h2><p>sun, rain, snow, wind — шесть слов о том, что за окном.</p><div class="go">Продолжить урок →</div></div><svg width="70" height="70" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div></div></div><div class="ph"><div class="bgw">rain rain rain rain rain rain </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>4</span>Журнал</b><p>Редакционный стиль: тёплая бумага, заголовки с засечками, тонкие линейки, крупные номера.</p></div></div><div class="v5"><div class="row"><div class="desk"><div class="sd"><div class="br"><svg width="18" height="18" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><b>Lootix English</b></div><div class="go">▶ Продолжить урок</div>
+<div class="sh">ПРОГРЕСС</div><div class="st"><span>Уровень</span><b>A1</b></div><div class="st"><span>Пройдено</span><b>11 / 40</b></div><div class="st"><span>Результат</span><b>86%</b></div>
+<div class="sb"><i></i></div><div class="ft">⚙︎</div></div><div class="mn"><div class="grid4"><div class="ring"><i></i><b>28%</b><span>уровень A1</span></div><div><b>7</b><span>дней подряд</span></div><div><b>46 мин</b><span>за неделю</span></div><div class="nx"><small>ДАЛЕЕ</small><b>Урок 12 · Погода</b><div class="go">▶ Продолжить</div></div></div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>5</span>Дашборд</b><p>Как деловое приложение: плитки с кольцом прогресса, серией дней и временем занятий.</p></div></div><div class="v6"><div class="row"><div class="desk"><div class="mn"><div class="tp"><b>Lootix English</b><span>⚙︎</span></div><div class="cen"><svg width="84" height="84" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><small>УРОК 12 · ПОГОДА</small><div class="go big">▶ Продолжить урок</div><div class="pb"><i></i></div></div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>6</span>Один экран</b><p>Без панели: по центру Печенька и одна большая кнопка, настройки — значком сверху.</p></div></div><div class="v7"><div class="row"><div class="desk"><div class="bl a"></div><div class="bl b"></div><div class="bl c"></div><div class="sd"><div class="br"><svg width="18" height="18" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><b>Lootix English</b></div><div class="go">▶ Продолжить урок</div>
+<div class="sh">ПРОГРЕСС</div><div class="st"><span>Уровень</span><b>A1</b></div><div class="st"><span>Пройдено</span><b>11 / 40</b></div><div class="st"><span>Результат</span><b>86%</b></div>
+<div class="sb"><i></i></div><div class="ft">⚙︎</div></div><div class="mn"><div class="hm"><svg width="52" height="52" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><h2>Английский голосом</h2></div><div class="cd"><small>УРОК 12 ИЗ 100 · A1</small><h3>Погода</h3><div class="ws"><span>hello</span><span>good morning</span><span>thank you</span><span>please</span></div><div class="go big">▶ Продолжить урок</div></div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>7</span>Стекло</b><p>Размытые пятна цветов Печеньки на фоне, панели из матового стекла.</p></div></div><div class="v8"><div class="row"><div class="desk"><div class="sd"><div class="br"><svg width="18" height="18" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><b>Lootix English</b></div><div class="go">▶ Продолжить урок</div>
+<div class="sh">ПРОГРЕСС</div><div class="st"><span>Уровень</span><b>A1</b></div><div class="st"><span>Пройдено</span><b>11 / 40</b></div><div class="st"><span>Результат</span><b>86%</b></div>
+<div class="sb"><i></i></div><div class="ft">⚙︎</div></div><div class="mn"><div class="tb"><b>Главная</b><span>A1 · Начальный</span></div><div class="cd"><small>УРОК 12 ИЗ 100 · A1</small><h3>Погода</h3><div class="ws"><span>hello</span><span>good morning</span><span>thank you</span><span>please</span></div><div class="go big">▶ Продолжить урок</div></div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>8</span>Тёмно-синий корпоративный</b><p>Тёмно-синяя панель слева, белая рабочая область — как в деловых сервисах.</p></div></div><div class="v9"><div class="row"><div class="desk"><div class="sd"><div class="br"><svg width="18" height="18" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><b>Lootix English</b></div><div class="go">▶ Продолжить урок</div>
+<div class="sh">ПРОГРЕСС</div><div class="st"><span>Уровень</span><b>A1</b></div><div class="st"><span>Пройдено</span><b>11 / 40</b></div><div class="st"><span>Результат</span><b>86%</b></div>
+<div class="sb"><i></i></div><div class="ft">⚙︎</div></div><div class="mn"><div class="hm"><svg width="52" height="52" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg><h2>С возвращением!</h2></div><div class="cd"><small>УРОК 12 ИЗ 100 · A1</small><h3>Погода</h3><div class="ws"><span>hello</span><span>good morning</span><span>thank you</span><span>please</span></div><div class="go big">▶ Продолжить урок</div></div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>9</span>Тёплый нейтральный</b><p>Мягкий бежевый фон, скруглённые формы, спокойные тени — уютно, но по-взрослому.</p></div></div><div class="v10"><div class="row"><div class="desk"><div class="mn"><div class="tp"><b>Lootix English · A1</b><span>11 / 40</span></div><div class="road"><svg viewBox="0 0 440 150" width="440" height="150"><path d="M10 120 C90 120 90 40 170 40 S260 120 330 110 S420 40 430 40" fill="none" stroke="#d2d2d7" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M10 120 C90 120 90 40 170 40 S240 105 262 112" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#3ccf7c"/><stop offset="1" stop-color="#1a7fe8"/></linearGradient></defs><circle cx='10' cy='120' r='7' fill='#3ccf7c'/><circle cx='92' cy='84' r='7' fill='#30b8a0'/><circle cx='170' cy='40' r='7' fill='#27c3c0'/><circle cx='330' cy='110' r='7' fill='#d2d2d7'/><circle cx='430' cy='40' r='7' fill='#d2d2d7'/></svg><div class="pin"><svg width="54" height="54" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div></div><div class="go big">▶ Урок 12 · Погода</div></div></div><div class="ph"><div class="bgw">thank you thank you thank you thank you thank you thank you </div><div class="cl"><small>ШАГ 03</small><b>thank you</b><em>[ˈθæŋk juː] · спасибо</em></div><div class="lm"><svg width="56" height="56" viewBox="-12 -12 144 144" class="mm"><g clip-path="url(#kc)"><rect width="120" height="120" fill="#1a7fe8"/>
+<g filter="url(#kb)"><circle cx="22" cy="20" r="46" fill="#3ccf7c"/><circle cx="96" cy="28" r="26" fill="#27c3c0"/><circle cx="58" cy="66" r="30" fill="#20a8d0"/>
+<circle cx="108" cy="108" r="40" fill="#0b5fd6"/></g></g><rect x="31" y="32" width="20" height="50" rx="10" fill="#fff"/><rect x="69" y="32" width="20" height="50" rx="10" fill="#fff"/><g class="glasses">
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cl)" stroke="#fff" stroke-linecap="round"><path d="M14 70 L44 34" stroke-width="5" opacity=".38"/>
+<path d="M24 74 L50 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M28 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/><path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="url(#gl-tint)"/>
+<g clip-path="url(#gl-cr)" stroke="#fff" stroke-linecap="round"><path d="M58 70 L88 34" stroke-width="5" opacity=".38"/>
+<path d="M68 74 L94 42" stroke-width="1.6" opacity=".45"/></g>
+<path d="M72 40h20a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-20a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" fill="none" stroke="url(#gl-rim)" stroke-width="2.6"/>
+<path d="M21 45 Q22 40 28 40 H48 Q55 40 56.5 45 M63.5 45 Q65 40 72 40 H92 Q98 40 99 45" fill="none" stroke="#0d0f13" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M57 47 Q60 43.5 63 47" fill="none" stroke="#0d0f13" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="55.2" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<ellipse cx="64.8" cy="64" rx="1.6" ry="2.6" fill="rgba(255,255,255,.7)" stroke="rgba(13,15,19,.35)" stroke-width=".6"/>
+<rect x="16.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/><rect x="99.5" y="43" width="4" height="5" rx="1.2" fill="#0d0f13"/>
+<path d="M17 45.5 Q11 44 6 41.5 M103 45.5 Q109 44 114 41.5" fill="none" stroke="#0d0f13" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="25" cy="44.5" r=".9" fill="#c9ced6"/><circle cx="95" cy="44.5" r=".9" fill="#c9ced6"/>
+</g></svg></div><p class="sy">Повторите вслух</p><i class="mic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div><div class="cap"><b><span>10</span>Маршрут курса</b><p>Курс как путь: точки уроков на линии, Печенька стоит на текущем уроке.</p></div></div></div></body></html>
